@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Prakriti ❤️</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins,sans-serif;
+  cursor:none;
+}
+
+body{
+  overflow:hidden;
+  background:linear-gradient(135deg,#2b0000,#5c0000,#7a0000);
+  color:white;
+  height:100vh;
+}
+
+/* PAGES */
+
+.page{
+  width:100%;
+  height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  position:absolute;
+  top:0;
+  left:0;
+  padding:20px;
+  text-align:center;
+  animation:fadeIn 1s ease;
+  z-index:2;
+}
+
+.active{
+  display:flex;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:scale(0.95);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+/* HEART RAIN */
+
+.heart-rain{
+  position:fixed;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  top:0;
+  left:0;
+  pointer-events:none;
+  z-index:1;
+}
+
+.heart{
+  position:absolute;
+  top:-10%;
+  color:rgba(255,182,193,0.8);
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  0%{
+    transform:translateY(-10vh);
+    opacity:0;
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+
+/* ENVELOPE */
+
+.envelope{
+  position:relative;
+  width:380px;
+  height:260px;
+  cursor:pointer;
+  transition:0.4s;
+}
+
+.envelope:hover{
+  transform:scale(1.05);
+}
+
+.letter-body{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ff8fab;
+  border:4px solid black;
+  border-radius:8px;
+  overflow:hidden;
+  z-index:1;
+}
+
+.flap{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:55%;
+  background:#ffb3c1;
+
+  clip-path:polygon(0 0,50% 100%,100% 0);
+
+  border-top:4px solid black;
+  border-left:4px solid black;
+  border-right:4px solid black;
+
+  z-index:5;
+}
+
+.left-triangle{
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:50%;
+  height:55%;
+  background:#ff92a5;
+
+  clip-path:polygon(0 100%,100% 0,100% 100%);
+
+  border-left:4px solid black;
+  border-bottom:4px solid black;
+
+  z-index:4;
+}
+
+.right-triangle{
+  position:absolute;
+  right:0;
+  bottom:0;
+  width:50%;
+  height:55%;
+  background:#ff92a5;
+
+  clip-path:polygon(0 0,100% 100%,0 100%);
+
+  border-right:4px solid black;
+  border-bottom:4px solid black;
+
+  z-index:4;
+}
+
+.left-triangle::after{
+  content:'';
+  position:absolute;
+  right:-2px;
+  top:-2px;
+  width:4px;
+  height:110%;
+  background:black;
+  transform:rotate(-45deg);
+}
+
+.right-triangle::after{
+  content:'';
+  position:absolute;
+  left:-2px;
+  top:-2px;
+  width:4px;
+  height:110%;
+  background:black;
+  transform:rotate(45deg);
+}
+
+.open-text{
+  position:absolute;
+  width:100%;
+  text-align:center;
+  top:120px;
+  font-size:38px;
+  font-weight:bold;
+  color:white;
+  z-index:20;
+  text-shadow:0 0 12px rgba(255,255,255,0.8);
+}
+
+/* LETTER */
+
+.letter{
+  max-width:750px;
+  background:rgba(255,255,255,0.08);
+  padding:40px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 30px rgba(255,255,255,0.08);
+  line-height:1.8;
+  font-size:20px;
+}
+
+/* BUTTON */
+
+.btn{
+  margin-top:30px;
+  padding:14px 30px;
+  border:none;
+  border-radius:14px;
+  background:#ff1744;
+  color:white;
+  font-size:18px;
+  transition:0.3s;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,0,85,0.5);
+}
+
+.btn:hover{
+  transform:scale(1.08);
+  background:#ff4d6d;
+}
+
+/* CARDS */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  width:90%;
+  max-width:1000px;
+  margin-top:30px;
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  border-radius:20px;
+  padding:25px;
+  backdrop-filter:blur(10px);
+  transition:0.4s;
+  box-shadow:0 0 15px rgba(255,0,0,0.2);
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.03);
+}
+
+.card h2{
+  margin-bottom:15px;
+  color:#ffb3c1;
+}
+
+/* TEDDY */
+
+.teddy{
+  font-size:160px;
+  animation:cry 1s infinite alternate;
+}
+
+@keyframes cry{
+  from{
+    transform:translateY(0px);
+  }
+  to{
+    transform:translateY(-15px);
+  }
+}
+
+.final-text{
+  margin-top:20px;
+  font-size:26px;
+  max-width:850px;
+  line-height:1.7;
+}
+
+/* YES / NO */
+
+.choice-container{
+  margin-top:35px;
+  width:90%;
+  height:300px;
+  position:relative;
+}
+
+.yes-btn,
+.no-btn{
+  padding:15px 30px;
+  border:none;
+  border-radius:12px;
+  color:white;
+  font-size:18px;
+  position:absolute;
+  cursor:pointer;
+}
+
+.yes-btn{
+  background:#1db954;
+}
+
+.no-btn{
+  background:#ff2e2e;
+}
+
+#mainYes{
+  left:35%;
+  top:120px;
+}
+
+#mainNo{
+  right:35%;
+  top:120px;
+  z-index:3000;
+}
+
+/* FINAL PAGE */
+
+.love-message{
+  font-size:32px;
+  line-height:1.8;
+  max-width:900px;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{
+    text-shadow:0 0 10px #ff4d6d;
+  }
+  to{
+    text-shadow:0 0 30px #ffccd5;
+  }
+}
+
+/* SPARKLE */
+
+.sparkle{
+  position:fixed;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:white;
+  pointer-events:none;
+  animation:sparkleAnim 0.8s linear forwards;
+  z-index:9999;
+}
+
+@keyframes sparkleAnim{
+  0%{
+    opacity:1;
+    transform:scale(1);
+  }
+
+  100%{
+    opacity:0;
+    transform:translateY(-20px) scale(0);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .envelope{
+    width:300px;
+    height:210px;
+  }
+
+  .open-text{
+    top:95px;
+    font-size:28px;
+  }
+
+  .letter{
+    font-size:17px;
+    padding:25px;
+  }
+
+  .love-message{
+    font-size:24px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEART RAIN -->
+
+<div class="heart-rain" id="heartRain"></div>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+  <div class="envelope" onclick="nextPage(2)">
+
+    <div class="letter-body"></div>
+
+    <div class="flap"></div>
+
+    <div class="left-triangle"></div>
+
+    <div class="right-triangle"></div>
+
+    <div class="open-text">
+      Open Me ❤️
+    </div>
+
+  </div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+  <div class="letter">
+
+    <h1 style="margin-bottom:20px;color:#ffb3c1;">
+      I am Sorry Prakriti ❤️
+    </h1>
+
+    <p>
+        I am so so so so so so so so so so so so so so so so so so so so so so so so so so so so so so so Sorry Prakriti
+
+        I know I messed up and I know you’re upset because of me
+        you trusted me and instead of respecting what you said I acted in anger without thinking properly
+        
+        hearing someone speak badly about you genuinely made me angry but I also understand now that going behind your back and involving Aditi was wrong and even I am also apologising to Aditi also Prakriti you didn’t deserve that
+        
+        I never wanted to make you uncomfortable or lose your trust
+        you really matter to me and that’s why this whole thing has been bothering me so much
+        
+        I can’t change what happened but I can promise you that I’ll handle things better and respect your feelings more from now on
+        
+        I just hope this apology reaches your heart ❤️
+        
+    </p>
+
+    <button class="btn" onclick="nextPage(3)">
+      Next ❤️
+    </button>
+
+  </div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+
+  <h1 style="margin-bottom:20px;">
+    Things I Want To Tell You ❤️
+  </h1>
+
+  <div class="cards">
+
+    <div class="card">
+      <h2>Thought 💭</h2>
+      <p>I should have trusted your words instead of letting my anger control me </p>
+    </div>
+
+    <div class="card">
+      <h2>Truth 🥺</h2>
+      <p>Listening to how he disrespected you made me angry but going behind your back was wrong</p>
+    </div>
+
+    <div class="card">
+      <h2>Promise 🤝</h2>
+      <p>I’ll respect your boundaries and handle things with more maturity from now on</p>
+    </div>
+
+    <div class="card">
+      <h2>Wish ❤️</h2>
+      <p>I just want us to be okay again and I really hope you forgive me Prakriti</p>
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="nextPage(4)">
+    One More Thing ❤️
+  </button>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page" id="page4">
+
+  <div class="teddy">🧸</div>
+
+  <div class="final-text">
+    Hey Prakriti I know you are really pissed at me...
+    can you please forgive me? ❤️
+  </div>
+
+  <div class="choice-container">
+
+    <button class="yes-btn" id="mainYes" onclick="finalPage()">
+      YES ❤️
+    </button>
+
+    <button class="no-btn" id="mainNo" onclick="spawnYes()">
+      NO 💔
+    </button>
+
+  </div>
+
+</div>
+
+<!-- PAGE 5 -->
+
+<div class="page" id="page5">
+
+  <div class="love-message">
+    I know meri rasmalai mujhse jyada der tak gussa nahi reh sakti hai ❤️
+    <br><br>
+    Thank you for giving me another chance
+
+    I know one apology cannot instantly fix everything but I truly mean every word here you matter a lot to me and I never want my anger to become the reason you feel uncomfortable or hurt
+    thank you for staying listening, and understanding me even after all this
+    now come here kyuki gussa toh khatam ho gaya hai 😅😅
+    
+  </div>
+
+</div>
+
+<script>
+
+/* PAGE CHANGE */
+
+function nextPage(pageNumber){
+
+  document.querySelectorAll('.page').forEach(page=>{
+    page.classList.remove('active');
+  });
+
+  document.getElementById('page'+pageNumber)
+  .classList.add('active');
+}
+
+/* FINAL PAGE */
+
+function finalPage(){
+
+  /* REMOVE ALL EXTRA YES BUTTONS */
+
+  document.querySelectorAll('.extra-yes')
+  .forEach(btn => btn.remove());
+
+  /* HIDE PAGE 4 */
+
+  document.getElementById('page4')
+  .classList.remove('active');
+
+  /* SHOW PAGE 5 */
+
+  document.getElementById('page5')
+  .classList.add('active');
+
+  document.body.style.overflow =
+  'hidden';
+}
+
+/* ULTIMATE YES ATTACK */
+
+let clickCount = 0;
+
+function spawnYes(){
+
+  clickCount++;
+
+  const totalYesButtons =
+  Math.pow(2, clickCount);
+
+  const noBtn =
+  document.getElementById('mainNo');
+
+  const noRect =
+  noBtn.getBoundingClientRect();
+
+  const allowOverlap =
+  clickCount >= 8;
+
+  for(let i = 0; i < totalYesButtons; i++){
+
+    const btn =
+    document.createElement('button');
+
+    btn.className =
+    'yes-btn extra-yes';
+
+    btn.innerText =
+    'YES ❤️';
+
+    btn.addEventListener(
+      'click',
+      finalPage
+    );
+
+    let randomX;
+    let randomY;
+
+    if(!allowOverlap){
+
+      do{
+
+        randomX =
+        Math.random() *
+        (window.innerWidth - 130);
+
+        randomY =
+        Math.random() *
+        (window.innerHeight - 70);
+
+      }
+
+      while(
+
+        randomX < noRect.right + 20 &&
+        randomX + 120 > noRect.left - 20 &&
+        randomY < noRect.bottom + 20 &&
+        randomY + 60 > noRect.top - 20
+
+      );
+
+    }
+
+    else{
+
+      randomX =
+      Math.random() *
+      (window.innerWidth - 130);
+
+      randomY =
+      Math.random() *
+      (window.innerHeight - 70);
+    }
+
+    btn.style.position =
+    'fixed';
+
+    btn.style.left =
+    randomX + 'px';
+
+    btn.style.top =
+    randomY + 'px';
+
+    const scale =
+    Math.random() * 0.5 + 0.9;
+
+    btn.style.transform =
+    `scale(${scale})`;
+
+    btn.style.zIndex =
+    allowOverlap ? 2000 : 1000;
+
+    btn.style.pointerEvents =
+    'auto';
+
+    document.body.appendChild(btn);
+  }
+
+  noBtn.style.display =
+  'block';
+}
+
+/* HEART RAIN */
+
+const heartContainer =
+document.getElementById('heartRain');
+
+function createHeart(){
+
+  const heart =
+  document.createElement('div');
+
+  heart.classList.add('heart');
+
+  heart.innerHTML='❤';
+
+  heart.style.left =
+  Math.random()*100+'vw';
+
+  heart.style.animationDuration =
+  (Math.random()*3+4)+'s';
+
+  heart.style.fontSize =
+  (Math.random()*20+10)+'px';
+
+  heartContainer.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },7000);
+}
+
+setInterval(createHeart,200);
+
+/* SPARKLE CURSOR */
+
+document.addEventListener('mousemove',(e)=>{
+
+  for(let i=0;i<2;i++){
+
+    const sparkle =
+    document.createElement('div');
+
+    sparkle.className='sparkle';
+
+    sparkle.style.left =
+    e.pageX+(Math.random()*15-7)+'px';
+
+    sparkle.style.top =
+    e.pageY+(Math.random()*15-7)+'px';
+
+    sparkle.style.background =
+    Math.random()>0.5
+    ? '#ffccd5'
+    : '#ffffff';
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(()=>{
+      sparkle.remove();
+    },800);
+  }
+
+});
+
+</script>
+
+</body>
+</html>
